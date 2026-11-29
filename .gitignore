@@ -487,3 +487,5 @@ $RECYCLE.BIN/
 
 # appsettings.json
 appsettings.json
+# Log koji program piše pored exe-a
+log.txt

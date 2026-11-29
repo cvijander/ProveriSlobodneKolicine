@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
@@ -6,17 +6,18 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>disable</Nullable>
 		<LangVersion>latest</LangVersion>
+		<AssemblyName>ProveriSlobodneKolicine</AssemblyName>
+		<RootNamespace>ProveriSlobodneKolicine</RootNamespace>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="FlaUI.Core" Version="5.0.0" />
 		<PackageReference Include="FlaUI.UIA2" Version="5.0.0" />
-		<PackageReference Include="FlaUI.UIA3" Version="5.0.0" />
 		<PackageReference Include="System.Text.Json" Version="10.0.10" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="appsettings.json">
+		<None Update="appsettings.json" Condition="Exists('appsettings.json')">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
