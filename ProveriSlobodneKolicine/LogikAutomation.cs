@@ -47,13 +47,21 @@ namespace ProveriSlobodneKolicine
 
             IntPtr h = main.Properties.NativeWindowHandle.Value;
             Win32.ShowWindow(h, Win32.SW_MAXIMIZE);
-            Win32.SetForegroundWindow(h);
-            Thread.Sleep(300);
 
-            Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.F5);
-            Log("Poslat Ctrl+F5 (Dokumenti)");
+            // Ponekad Logik još nije spreman pa Ctrl+F5 "propadne" – probamo do 3 puta
+            Window prijava = null;
+            for (int pokusaj = 1; pokusaj <= 3 && prijava == null; pokusaj++)
+            {
+                Win32.SetForegroundWindow(h);
+                Thread.Sleep(300);
+                Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.F5);
+                Log(pokusaj == 1 ? "Poslat Ctrl+F5 (Dokumenti)" : $"Ponovo poslat Ctrl+F5 (pokušaj {pokusaj})");
 
-            var prijava = CekajProzor(w => (w.Name ?? "").Contains("Prijava"), 10, "prozor 'Prijava' posle Ctrl+F5");
+                prijava = Retry.WhileNull(() => NadjiProzor(w => (w.Name ?? "").Contains("Prijava")),
+                                          TimeSpan.FromSeconds(10)).Result;
+            }
+            if (prijava == null)
+                throw new TimeoutException("Prozor 'Prijava' se nije pojavio ni posle 3 pokušaja Ctrl+F5.");
 
             // Redosled polja u Delphi formi: [0] lozinka, [1] korisničko ime; dugme [1] = potvrda
             var polja = prijava.FindAllDescendants(cf => cf.ByControlType(ControlType.Edit));
